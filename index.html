@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Design Principle Button</title>
+
+<style>
+body {
+  font-family: Arial;
+  text-align: center;
+  margin-top: 100px;
+}
+
+/* Button */
+#actionBtn {
+  padding: 12px 25px;
+  font-size: 18px;
+  cursor: pointer;
+  border: none;
+  border-radius: 8px;
+  background-color: #2196F3;
+  color: white;
+  transition: 0.3s;
+}
+
+/* Hover feedback */
+#actionBtn:hover:not(:disabled) {
+  background-color: #1976D2;
+}
+
+/* Disabled constraint */
+#actionBtn:disabled {
+  background-color: gray;
+  cursor: not-allowed;
+}
+
+/* Status */
+#status {
+  margin-top: 20px;
+  font-size: 18px;
+}
+</style>
+
+</head>
+<body>
+
+<h2>Design Principle: Feedback & Constraint</h2>
+
+<button id="actionBtn">Submit</button>
+
+<div id="status">Click the button</div>
+
+<script>
+let clicks = 0;
+
+const btn = document.getElementById("actionBtn");
+const status = document.getElementById("status");
+
+btn.addEventListener("click", () => {
+  clicks++;
+
+  // Feedback: change text + animation
+  btn.innerText = "Processing...";
+  btn.style.transform = "scale(0.95)";
+
+  setTimeout(() => {
+    btn.style.transform = "";
+    btn.innerText = "Submit";
+  }, 200);
+
+  // Constraint: limit clicks
+  if (clicks >= 3) {
+    btn.disabled = true;
+    status.innerHTML = "⛔ Action limit reached!";
+  } else {
+    status.innerHTML = `✅ Action done ${clicks} time${clicks > 1 ? "s" : ""}`;
+  }
+});
+</script>
+
+</body>
+</html>
